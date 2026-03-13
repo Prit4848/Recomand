@@ -6,7 +6,6 @@ import React, {
   useState,
 } from "react";
 import axiosInstance from "../service/axiosinstance";
-import { viewedProducts } from "../service/api";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import PaginationComponent from "./pagination";
 import ProductItem from "./ProductItem";
@@ -111,16 +110,16 @@ const Collection = ({ sort }) => {
     setProducts([]);
     const userId = localStorage.getItem("user_id");
     try {
-      const viewProducts = await viewedProducts(userId);
-      console.log(viewProducts.data.products);
+      // const viewProducts = await viewedProducts(userId);
+      // console.log(viewProducts.data.products);
 
-      const response = await axiosInstance.get(`/api/products?${queryString}`);
+      const response = await axiosInstance.get(`/api/products/get/${userId}?${queryString}`);
 
       if (response.data?.data) {
-        const viewed = viewProducts?.data?.products || [];
+        // const viewed = viewProducts?.data?.products || [];
         const products = response?.data?.data?.products || [];
 
-        const mergedProducts = [...viewed, ...products];
+        const mergedProducts = [...products];
 
         setProducts(mergedProducts);
 

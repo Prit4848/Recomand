@@ -7,6 +7,7 @@ import Sidebar from './Components/Sidebar';
 import { Provider } from 'react-redux';
 import store from './Redux/Slices/store';
 import { Toaster } from 'react-hot-toast';
+import {ensureUser,ensureSession} from "./utils/userAndSession"
 
 const Layout = ({ children }) => {
   const [sort, setSort] = useState("");
@@ -201,6 +202,28 @@ const Layout = ({ children }) => {
 };
 
 const App = () => {
+ 
+ useEffect(() => {
+  const initUserSession = async () => {
+    const sessionId = sessionStorage.getItem("session_id");
+    const userId = localStorage.getItem("user_id");
+
+ 
+    if (sessionId && userId) return;
+
+
+    let currentUserId = userId;
+    if (!currentUserId) {
+      currentUserId = await ensureUser();
+    }
+
+    if (!sessionId) {
+      await ensureSession(currentUserId);
+    }
+  };
+
+  initUserSession();
+}, []);
   return (
     <Provider store={store}>
       <Toaster/>

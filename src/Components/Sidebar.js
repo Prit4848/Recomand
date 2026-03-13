@@ -117,8 +117,6 @@ const Sidebar = () => {
       // Update the ref with current query string
       lastQueryStringRef.current = queryString;
 
-
-
       const response = await axiosInstance.get(`/api/products/filters?${queryString}`);
       const data = response.data.data;
       setColors(data?.attributes?.colors);

@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import 'react-lazy-load-image-component/src/effects/blur.css';
 import parse from 'html-react-parser';
-import {ensureSession,ensureUser} from "../user/userAndSession"
 import {createEvent} from "../service/api"
 
 const ProductItem = ({ product, loadingData }) => {
@@ -49,8 +48,8 @@ const ProductItem = ({ product, loadingData }) => {
 
   const handleEvents = async (eventType)=>{
 
-    const userId = await ensureUser();
-    const sessionId = await ensureSession(userId);
+    const userId = localStorage.getItem("user_id")
+    const sessionId = sessionStorage.getItem("session_id")
        const payload = {
       userId: userId || null,
       shopifyStoreID: window?.shopifyStoreID || "shopify",
