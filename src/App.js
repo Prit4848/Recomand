@@ -1,13 +1,13 @@
-import { useState, useEffect } from 'react';
-import { Routes, Route } from 'react-router-dom';
-import Collection from './Components/Collection';
-import Dropdown from './Components/Dropdown';
-import Header from './Components/Header';
-import Sidebar from './Components/Sidebar';
-import { Provider } from 'react-redux';
-import store from './Redux/Slices/store';
-import { Toaster } from 'react-hot-toast';
-import {ensureUser,ensureSession} from "./utils/userAndSession"
+import { useState, useEffect } from "react";
+import { Routes, Route } from "react-router-dom";
+import Collection from "./Components/Collection";
+import Dropdown from "./Components/Dropdown";
+import Header from "./Components/Header";
+import Sidebar from "./Components/Sidebar";
+import { Provider } from "react-redux";
+import store from "./Redux/Slices/store";
+import { Toaster } from "react-hot-toast";
+import { ensureUser, ensureSession } from "./utils/userAndSession";
 
 const Layout = ({ children }) => {
   const [sort, setSort] = useState("");
@@ -24,10 +24,10 @@ const Layout = ({ children }) => {
     };
 
     checkScreenSize();
-    window.addEventListener('resize', checkScreenSize);
-    return () => window.removeEventListener('resize', checkScreenSize);
+    window.addEventListener("resize", checkScreenSize);
+    return () => window.removeEventListener("resize", checkScreenSize);
   }, []);
-  
+
   const initialFilters = (() => {
     const el = document.getElementById("collection");
     const attr = el?.dataset?.showFilters;
@@ -51,23 +51,21 @@ const Layout = ({ children }) => {
     setIsDrawerOpen(false);
   };
 
-  
-
   return (
     <>
       {/* Overlay for mobile drawer */}
       {isDrawerOpen && isMobile && (
-        <div 
+        <div
           className="drawer-overlay"
           onClick={closeDrawer}
           style={{
-            position: 'fixed',
+            position: "fixed",
             top: 0,
             left: 0,
             right: 0,
             bottom: 0,
-            backgroundColor: 'rgba(0, 0, 0, 0.5)',
-            zIndex: 998
+            backgroundColor: "rgba(0, 0, 0, 0.5)",
+            zIndex: 998,
           }}
         />
       )}
@@ -104,58 +102,69 @@ const Layout = ({ children }) => {
             Filter
           </button>
         </div>
-        
+
         {showSort && <Dropdown setSort={setSort} />}
       </div>
-      
+
       <div className="t4s-row">
         {shouldShowFilters && (
-          <div 
-            className={`t4s-filter-area t4s-d-md-block ${isDrawerOpen ? 'drawer-open' : 't4s-d-none'}`}
+          <div
+            className={`t4s-filter-area t4s-d-md-block ${isDrawerOpen ? "drawer-open" : "t4s-d-none"}`}
             style={{
               // Desktop styles (md and up)
               ...(!isMobile && {
-                position: 'static',
-                transform: 'none',
-                width: 'auto',
-                height: 'auto',
-                boxShadow: 'none',
-                zIndex: 'auto'
+                position: "static",
+                transform: "none",
+                width: "auto",
+                height: "auto",
+                boxShadow: "none",
+                zIndex: "auto",
               }),
               // Mobile drawer styles (below md)
               ...(isMobile && {
-                position: 'fixed',
+                position: "fixed",
                 top: 0,
                 left: 0,
-                width: '100%',
-                height: '100vh',
-                backgroundColor: 'white',
-                transform: isDrawerOpen ? 'translateX(0)' : 'translateX(-100%)',
-                transition: 'transform 0.3s ease-in-out',
-                boxShadow: isDrawerOpen ? '2px 0 10px rgba(0,0,0,0.1)' : 'none',
+                width: "100%",
+                height: "100vh",
+                backgroundColor: "white",
+                transform: isDrawerOpen ? "translateX(0)" : "translateX(-100%)",
+                transition: "transform 0.3s ease-in-out",
+                boxShadow: isDrawerOpen ? "2px 0 10px rgba(0,0,0,0.1)" : "none",
                 zIndex: 999,
-                overflowY: 'auto',
-                padding: '20px'
-              })
+                overflowY: "auto",
+                padding: "20px",
+              }),
             }}
           >
             {/* Close button for mobile drawer */}
             {isMobile && (
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px', borderBottom: '1px solid #eee', paddingBottom: '10px' }}>
-                <span style={{ fontWeight: 'bold', fontSize: '18px' }}>Filters</span>
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  marginBottom: "20px",
+                  borderBottom: "1px solid #eee",
+                  paddingBottom: "10px",
+                }}
+              >
+                <span style={{ fontWeight: "bold", fontSize: "18px" }}>
+                  Filters
+                </span>
                 <button
                   onClick={closeDrawer}
                   style={{
-                    background: 'none',
-                    border: 'none',
-                    fontSize: '24px',
-                    cursor: 'pointer',
-                    padding: '0',
-                    width: '30px',
-                    height: '30px',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center'
+                    background: "none",
+                    border: "none",
+                    fontSize: "24px",
+                    cursor: "pointer",
+                    padding: "0",
+                    width: "30px",
+                    height: "30px",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
                   }}
                   aria-label="Close filters"
                 >
@@ -163,12 +172,22 @@ const Layout = ({ children }) => {
                 </button>
               </div>
             )}
-            
-            <form id="FacetFiltersForm" data-sidebar-links="" className="t4s-facets__form t4s-g-0">
+
+            <form
+              id="FacetFiltersForm"
+              data-sidebar-links=""
+              className="t4s-facets__form t4s-g-0"
+            >
               <Sidebar />
             </form>
             {isMobile && (
-              <div style={{ display: "flex", justifyContent: "flex-end", marginTop: "1rem" }}>
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "flex-end",
+                  marginTop: "1rem",
+                }}
+              >
                 <button
                   onClick={closeDrawer}
                   style={{
@@ -182,17 +201,20 @@ const Layout = ({ children }) => {
                     boxShadow: "0 2px 6px rgba(0, 0, 0, 0.1)",
                     transition: "background-color 0.3s ease",
                   }}
-                  onMouseOver={(e) => (e.currentTarget.style.backgroundColor = "#4338CA")}
-                  onMouseOut={(e) => (e.currentTarget.style.backgroundColor = "#4F46E5")}
+                  onMouseOver={(e) =>
+                    (e.currentTarget.style.backgroundColor = "#4338CA")
+                  }
+                  onMouseOut={(e) =>
+                    (e.currentTarget.style.backgroundColor = "#4F46E5")
+                  }
                 >
                   Apply
                 </button>
               </div>
-
             )}
           </div>
         )}
-        
+
         <div className="t4s-col-item t4s-col t4s-main-area t4s-main-collection-page is--enabled">
           {children({ sort })}
         </div>
@@ -202,39 +224,50 @@ const Layout = ({ children }) => {
 };
 
 const App = () => {
- 
- useEffect(() => {
-  const initUserSession = async () => {
-    const sessionId = sessionStorage.getItem("session_id");
-    const userId = localStorage.getItem("user_id");
+  useEffect(() => {
+    const initUserSession = async () => {
+      const sessionId = sessionStorage.getItem("session_id");
+      const userId = localStorage.getItem("user_id");
 
- 
-    if (sessionId && userId) return;
+      if (sessionId && userId) return;
 
+      let currentUserId = userId;
+      if (!currentUserId) {
+        currentUserId = await ensureUser();
+      }
 
-    let currentUserId = userId;
-    if (!currentUserId) {
-      currentUserId = await ensureUser();
-    }
+      if (!sessionId) {
+        await ensureSession(currentUserId);
+      }
+    };
 
-    if (!sessionId) {
-      await ensureSession(currentUserId);
-    }
-  };
-
-  initUserSession();
-}, []);
+    initUserSession();
+  }, []);
   return (
     <Provider store={store}>
-      <Toaster/>
+      <Toaster
+        position="top-right"
+        toastOptions={{
+          duration: 5000, // 5 seconds
+          style: {
+            background: "#1f2937",
+            color: "#fff",
+            padding: "12px 16px",
+            borderRadius: "8px",
+            fontSize: "14px",
+          },
+          success: {
+            iconTheme: {
+              primary: "#22c55e",
+              secondary: "#ffffff",
+            },
+          },
+        }}
+      />
       <Routes>
         <Route
           path="/"
-          element={
-            <Layout>
-              {({ sort }) => <Collection sort={sort} />}
-            </Layout>
-          }
+          element={<Layout>{({ sort }) => <Collection sort={sort} />}</Layout>}
         />
       </Routes>
     </Provider>

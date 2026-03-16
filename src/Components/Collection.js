@@ -10,6 +10,7 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import PaginationComponent from "./pagination";
 import ProductItem from "./ProductItem";
 import SelectedFilters from "./SlectedFilter";
+import {getAllFilterProducts} from "../service/api"
 
 const Collection = ({ sort }) => {
   const collectionElement = document.getElementById("collection");
@@ -113,15 +114,15 @@ const Collection = ({ sort }) => {
       // const viewProducts = await viewedProducts(userId);
       // console.log(viewProducts.data.products);
 
-      const response = await axiosInstance.get(`/api/products/get/${userId}?${queryString}`);
+      const response = await axiosInstance.get(`/products/get/${userId}?${queryString}`);
 
       if (response.data?.data) {
         // const viewed = viewProducts?.data?.products || [];
         const products = response?.data?.data?.products || [];
 
-        const mergedProducts = [...products];
+        // const mergedProducts = [...products];
 
-        setProducts(mergedProducts);
+        setProducts(products);
 
         setPaginationData((prev) => ({
           ...prev,

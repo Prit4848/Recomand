@@ -27,3 +27,4 @@ coverage/
 .vscode-test
 .node_repl_history
 
+changes.diff
