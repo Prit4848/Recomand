@@ -177,7 +177,7 @@ const Collection = ({ sort }) => {
       <SelectedFilters />
       {isFirstPage && recommendedProducts.length > 0 && (
         <div className="recommended-wrapper">
-          <h3 className="recommended-header">Recommended Products</h3>
+          <h3 className="recommended-header">Recommended By AI</h3>
 
           <div className="t4s_box_pr_grid t4s-products t4s-row t4s-row-cols-2 t4s-row-cols-md-2 t4s-row-cols-lg-4 t4s-gx-10 t4s-gy-10">
             {recommendedProducts.map((product, i) => (

@@ -427,14 +427,17 @@ const DescriptionAccordion = ({ description }) => {
 
 const RecommendedProducts = ({ product }) => {
   const [recommendations, setRecommendations] = useState([]);
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     if (!product?.productId) return;
 
     const fetchRecommended = async () => {
-        const userId = localStorage.getItem("user_id")
+      const userId = localStorage.getItem("user_id");
+      setLoading(true);
+
       try {
-        const res = await featchSimilarProduct(product.productId,userId);
+        const res = await featchSimilarProduct(product.productId, userId);
         setRecommendations(res?.data || []);
       } catch (error) {
         const errorMessage =
@@ -443,11 +446,23 @@ const RecommendedProducts = ({ product }) => {
           "Fetch Similar Product Error";
 
         console.log(errorMessage);
+      } finally {
+        setLoading(false);
       }
     };
 
     fetchRecommended();
   }, [product?.productId]);
+
+  const renderSkeletonItems = () => {
+    const skeletonCount = 6; // you can adjust (4–8 looks good for horizontal scroll)
+
+    return Array.from({ length: skeletonCount }, (_, index) => (
+      <div key={`skeleton-${index}`} style={{ minWidth: "220px" }}>
+        <ProductItem loadingData={true} />
+      </div>
+    ));
+  };
 
   if (!recommendations.length) return null;
 
@@ -468,11 +483,25 @@ const RecommendedProducts = ({ product }) => {
           paddingBottom: "10px",
         }}
       >
-        {recommendations.map((item) => (
-          <div key={item._id || item.productId} style={{ minWidth: "220px" }}>
-            <ProductItem product={item} />
-          </div>
-        ))}
+        {loading ? (
+          renderSkeletonItems()
+        ) : recommendations.length === 0 ? (
+          <div>No recommendations available.</div>
+        ) : (
+          recommendations.map((item) => (
+            <div
+              key={item._id || item.productId}
+              style={{
+                minWidth: "220px",
+                maxWidth: "220px",
+                height: "100%", 
+                display: "flex",
+              }}
+            >
+              <ProductItem product={item} />
+            </div>
+          ))
+        )}
       </div>
     </div>
   );
