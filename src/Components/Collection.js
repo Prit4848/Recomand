@@ -52,9 +52,9 @@ const Collection = ({ sort }) => {
         baseFilters[key] = value.includes(",") ? value.split(",") : value;
       }
     }
-    if (collectionName) {
-      baseFilters.collections = collectionName;
-    }
+     if (collectionName && collectionName !== "all") {
+  baseFilters.collections = collectionName;
+}
     return baseFilters;
   }, [searchParams, collectionName]);
 
@@ -101,7 +101,9 @@ const Collection = ({ sort }) => {
     queryParams.set("page", urlPage.toString());
     queryParams.set("limit", paginationData.limit);
     if (sort) queryParams.set("sort", sort);
-    if (collectionName) queryParams.set("collections", collectionName);
+    if (collectionName && collectionName !== "all") {
+  queryParams.set("collections", collectionName);
+}
 
     const queryString = queryParams.toString();
     if (lastFetchParamsRef.current === queryString) return;

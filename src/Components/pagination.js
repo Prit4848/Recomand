@@ -8,21 +8,35 @@ const PaginationComponent = ({ currentPage, totalPages, onPageChange }) => {
   };
 
   const getPaginationNumbers = () => {
-    const pageNumbers = [];
+  const pageNumbers = [];
 
-    if (totalPages <= 5) {
-      for (let i = 1; i <= totalPages; i++) pageNumbers.push(i);
-    } else {
-      if (currentPage <= 3) {
-        pageNumbers.push(1, 2, 3, "...", totalPages);
-      } else if (currentPage >= totalPages - 2) {
-        pageNumbers.push(1, "...", totalPages - 2, totalPages - 1, totalPages);
-      } else {
-        pageNumbers.push(1, "...", currentPage - 1, currentPage, currentPage + 1, "...", totalPages);
-      }
+  if (totalPages <= 5) {
+    for (let i = 1; i <= totalPages; i++) {
+      pageNumbers.push(i);
     }
-    return pageNumbers;
-  };
+  } else {
+    if (currentPage <= 3) {
+      // Near the start
+      pageNumbers.push(1, 2, 3, 4,"...", totalPages);
+    } else if (currentPage >= totalPages - 2) {
+      // Near the end
+      pageNumbers.push(1, "...", totalPages - 2, totalPages - 1, totalPages);
+    } else {
+      // Middle
+      pageNumbers.push(
+        1,
+        "...",
+        currentPage - 1,
+        currentPage,
+        currentPage + 1,
+        "...",
+        totalPages
+      );
+    }
+  }
+
+  return pageNumbers;
+};
 
   return (
     <div className="t4s-row t4s-prs-footer t4s-has-btn-default t4s-text-center">
